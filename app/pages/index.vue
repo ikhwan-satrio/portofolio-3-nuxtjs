@@ -4,6 +4,7 @@ const sections = [
   { id: 'about', title: 'About' },
   { id: 'skills', title: 'Skills' },
   { id: 'work', title: 'Work' },
+  { id: 'certificates', title: 'Certificates' },
   { id: 'beyond', title: 'Beyond' },
   { id: 'contact', title: 'Contact' },
 ];
@@ -27,6 +28,7 @@ useHead({
     <HomeAbout />
     <HomeSkills />
     <HomeWork />
+    <HomeCertificate />
     <HomeBeyond />
     <HomeContact />
   </main>

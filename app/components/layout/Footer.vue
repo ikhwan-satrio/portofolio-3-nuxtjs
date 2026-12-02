@@ -28,6 +28,7 @@ const quickLinks: QuickLink[] = [
   { name: 'Home', id: 'home' },
   { name: 'About', id: 'about' },
   { name: 'Work', id: 'work' },
+  { name: 'Certificates', id: 'certificates' },
   { name: 'Journal', to: '/blogs' },
   { name: 'Contact', id: 'contact' },
 ];
