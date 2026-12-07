@@ -78,6 +78,12 @@ const contactMethods = [
     href: 'https://github.com/ikhwan-satrio',
   },
   {
+    icon: 'fa:linkedin',
+    title: 'LinkedIn',
+    value: '/in/ikhwan-satrio',
+    href: 'https://www.linkedin.com/in/ikhwan-satrio/',
+  },
+  {
     icon: 'fa:instagram',
     title: 'Instagram',
     value: '@wann_strioo',

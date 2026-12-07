@@ -12,7 +12,7 @@ const socialLinks = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/ikhwan-satrio',
+    href: 'https://www.linkedin.com/in/ikhwan-satrio/',
   },
   {
     name: 'Twitter',
