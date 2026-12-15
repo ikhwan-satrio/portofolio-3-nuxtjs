@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import logo from '~/assets/images/profile.png';
+
 type NavLink =
   | { to: string; label: string; index: string }
   | { id: string; label: string; index: string };
@@ -31,6 +33,12 @@ function handleNav(link: NavLink) {
   }
 }
 
+function handleClickOutside(event: MouseEvent) {
+  if (menuRef.value && !menuRef.value.contains(event.target as Node)) {
+    isOpen.value = false;
+  }
+}
+
 watch(
   () => route.fullPath,
   () => {
@@ -39,59 +47,60 @@ watch(
 );
 
 onMounted(() => {
-  const handleClickOutside = (event: MouseEvent) => {
-    if (menuRef.value && !menuRef.value.contains(event.target as Node)) {
-      isOpen.value = false;
-    }
-  };
   document.addEventListener('click', handleClickOutside);
-  onUnmounted(() => {
-    document.removeEventListener('click', handleClickOutside);
-  });
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside);
 });
 </script>
 
 <template>
   <div
     ref="menuRef"
-    class="fixed inset-x-0 top-0 z-50 w-full overflow-x-clip border-b border-border/70 bg-background/85 backdrop-blur-xl"
+    class="fixed inset-x-0 top-0 z-50 w-full overflow-x-clip border-b border-border/70 bg-background/90 backdrop-blur-xl"
+    @keydown.esc="isOpen = false"
   >
     <div
-      class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-8"
+      class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8"
     >
-      <NuxtLink to="/" class="group flex min-w-0 items-center gap-2 sm:gap-3">
-        <span
-          class="flex h-8 w-8 shrink-0 items-center justify-center bg-foreground text-background transition-transform duration-300 group-hover:-rotate-6"
-        >
-          <span class="font-mono text-[11px] font-semibold tracking-tighter">
-            IS
-          </span>
-        </span>
+      <NuxtLink to="/" class="group flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <img
+          :src="logo"
+          alt=""
+          width="32"
+          height="32"
+          class="h-8 w-8 shrink-0 rounded-sm bg-white object-contain p-0.5 ring-1 ring-border/70 transition-transform duration-300 group-hover:-rotate-6"
+        />
         <span class="flex min-w-0 flex-col leading-none">
-          <span class="font-display text-sm sm:text-lg leading-none truncate">
+          <span class="truncate font-display text-sm leading-none sm:text-lg">
             Ikhwan Satrio
           </span>
           <span
-            class="mt-1 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.24em] text-muted-foreground truncate"
+            class="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground sm:tracking-[0.2em]"
           >
-            Fullstack & robotics
+            Fullstack &amp; robotics
           </span>
         </span>
       </NuxtLink>
 
-      <nav class="hidden items-center gap-6 lg:gap-7 md:flex">
+      <nav
+        class="hidden items-center gap-5 md:flex lg:gap-7"
+        aria-label="Primary"
+      >
         <component
           :is="'to' in link ? NuxtLink : 'button'"
           v-for="link in links"
           :key="link.label"
           :to="'to' in link ? link.to : undefined"
           :type="'to' in link ? undefined : 'button'"
-          class="group relative flex items-baseline gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors py-1"
+          class="group relative flex items-baseline gap-1.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors"
           :class="
             isActive(link)
               ? 'text-foreground'
               : 'text-muted-foreground hover:text-foreground'
           "
+          :aria-current="isActive(link) ? 'page' : undefined"
           @click="handleNav(link)"
         >
           <span class="text-[9px] text-muted-foreground/50">
@@ -109,23 +118,24 @@ onMounted(() => {
         </component>
       </nav>
 
-      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <div class="flex shrink-0 items-center gap-0.5 sm:gap-2">
         <LayoutThemeToggle />
 
         <a
           href="https://github.com/ikhwan-satrio"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden items-center gap-1.5 border-l border-border pl-3 sm:pl-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground sm:flex"
+          class="hidden items-center gap-1.5 border-l border-border pl-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground sm:flex sm:pl-4"
         >
           GitHub <span aria-hidden="true">↗</span>
         </a>
 
         <button
           type="button"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground md:hidden focus-visible:outline-none"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground md:hidden"
           :aria-label="isOpen ? 'Close menu' : 'Open menu'"
           :aria-expanded="isOpen"
+          aria-controls="mobile-nav"
           @click="isOpen = !isOpen"
         >
           <Icon :name="isOpen ? 'lucide:x' : 'lucide:menu'" size="20" />
@@ -143,10 +153,12 @@ onMounted(() => {
     >
       <div
         v-if="isOpen"
-        class="border-t border-border bg-background/95 backdrop-blur-xl md:hidden shadow-lg"
+        id="mobile-nav"
+        class="border-t border-border bg-background shadow-lg md:hidden"
       >
         <nav
           class="mx-auto flex w-full max-w-[1440px] flex-col px-4 py-3 sm:px-8"
+          aria-label="Mobile"
         >
           <component
             :is="'to' in link ? NuxtLink : 'button'"
@@ -155,6 +167,7 @@ onMounted(() => {
             :to="'to' in link ? link.to : undefined"
             :type="'to' in link ? undefined : 'button'"
             class="flex items-baseline justify-between border-b border-border/60 py-3.5 last:border-0"
+            :aria-current="isActive(link) ? 'page' : undefined"
             @click="handleNav(link)"
           >
             <span
@@ -172,7 +185,7 @@ onMounted(() => {
             href="https://github.com/ikhwan-satrio"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-between py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground border-t border-border/60 mt-1"
+            class="mt-1 flex items-center justify-between border-t border-border/60 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground"
           >
             <span>GitHub</span>
             <span aria-hidden="true">↗</span>

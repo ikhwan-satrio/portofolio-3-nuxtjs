@@ -5,7 +5,7 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
 <template>
   <section id="about" class="scroll-mt-16 border-b border-border">
     <div
-      class="mx-auto flex min-h-svh w-full max-w-[1440px] flex-col justify-center px-4 py-20 sm:px-8 sm:py-28"
+      class="mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-20 sm:px-8 sm:py-28"
     >
       <div class="flex flex-col gap-12 lg:flex-row lg:gap-16">
         <div class="w-full shrink-0 lg:w-1/4">
@@ -32,13 +32,13 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
               touched programming through Scratch, dragging colorful blocks on
               screen. Curiosity led me to open VSCode and write my first lines
               of HTML. Soon, I jumped into React without fully understanding
-              JavaScript — and failed, but kept going.
+              JavaScript, and failed, but kept going.
             </p>
             <p>
               Through persistence and late nights, I gradually built real apps.
               I fell in love with clean code and fast feedback loops. Today, I
               build fullstack products with TypeScript, NeoVim, and modern
-              frameworks like Nuxt, SvelteKit, and AdonisJS — and I also work on
+              frameworks like Nuxt, SvelteKit, and AdonisJS. I also work on
               robotics, bridging software with the physical world.
             </p>
             <p>
@@ -47,15 +47,11 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
             </p>
           </div>
 
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span
-              v-for="trait in traits"
-              :key="trait"
-              class="border border-border px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground"
-            >
-              {{ trait }}
-            </span>
-          </div>
+          <p
+            class="mt-8 max-w-xl font-display text-lg italic leading-snug text-muted-foreground sm:text-2xl"
+          >
+            {{ traits.join(', ') }}.
+          </p>
         </div>
       </div>
     </div>

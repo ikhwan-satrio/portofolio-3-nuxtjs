@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import certificateImage from '~/assets/images/certificate/efset-certificate.jpg';
-
 const certificates = [
   {
     title: 'EF SET English Certificate',
@@ -11,7 +9,7 @@ const certificates = [
     description:
       'Reading 35 (A2) and Listening 44 (B1), measured against the CEFR framework.',
     url: 'https://cert.efset.org/hbTE75',
-    image: certificateImage,
+    image: '/images/certificate/efset-certificate.jpg',
   },
 ];
 </script>
@@ -101,13 +99,11 @@ const certificates = [
                     rel="noopener noreferrer"
                     class="block w-full max-w-[200px] overflow-hidden border border-border sm:ml-auto"
                   >
-                    <img
+                    <ProgressiveImage
                       :src="certificate.image"
                       :alt="`${certificate.title} certificate`"
-                      width="1240"
-                      height="1754"
-                      loading="lazy"
-                      class="h-auto w-full"
+                      :width="200"
+                      :height="283"
                     />
                   </a>
                 </div>

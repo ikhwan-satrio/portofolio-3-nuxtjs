@@ -122,7 +122,7 @@
           v-if="formResponse.success"
           class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
         >
-          Thanks — I'll get back to you soon.
+          Thanks, I'll get back to you soon.
         </p>
         <p
           v-else-if="formResponse.error"

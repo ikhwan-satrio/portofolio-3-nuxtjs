@@ -17,6 +17,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     'motion-v/nuxt',
     '@nuxt/test-utils/module',
+    '@tresjs/nuxt',
   ],
   future: {
     compatibilityVersion: 4,

@@ -64,7 +64,7 @@ const facts = [
     <MusicPlaylist />
 
     <div
-      class="mx-auto flex min-h-svh w-full max-w-[1440px] flex-col justify-center px-4 py-20 sm:px-8 sm:py-28"
+      class="mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-20 sm:px-8 sm:py-28"
     >
       <div class="flex flex-col gap-12 lg:flex-row lg:gap-16">
         <div class="w-full shrink-0 lg:w-1/4">

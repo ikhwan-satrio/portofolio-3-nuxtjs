@@ -25,7 +25,7 @@ onMounted(() => {
         <p
           class="font-mono text-[9px] uppercase tracking-[0.42em] text-muted-foreground"
         >
-          Portfolio — 2026
+          Portfolio / 2026
         </p>
         <p class="mt-4 font-display text-5xl sm:text-6xl">
           Ikhwan Satrio<span class="text-brand">.</span>

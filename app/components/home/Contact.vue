@@ -29,39 +29,30 @@ const faqs = [
     class="scroll-mt-16 flex w-full flex-col overflow-x-clip border-b border-border"
   >
     <!-- Hero -->
-    <section
-      class="relative flex min-h-svh items-center overflow-hidden border-b border-border pt-16"
-    >
-      <div
-        class="editorial-grid pointer-events-none absolute inset-0 opacity-50"
-      />
+    <section class="relative overflow-hidden border-b border-border pt-16">
       <div
         class="relative mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-16 sm:px-8 sm:py-28"
       >
-        <div class="animate-fade-up flex items-center gap-4">
+        <div class="flex items-center gap-4">
           <span class="h-px w-10 bg-brand shrink-0" />
           <span
             class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate"
           >
-            Contact — 05
+            Contact / 05
           </span>
         </div>
 
         <div
           class="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-10"
         >
-          <h1
-            class="animate-fade-up font-display text-[clamp(2.75rem,10vw,10rem)] leading-[0.8] tracking-[-0.04em] break-words w-full lg:w-2/3"
-            style="animation-delay: 0.08s"
+          <h2
+            class="font-display text-[clamp(2.75rem,10vw,10rem)] leading-[0.8] tracking-[-0.04em] break-words w-full lg:w-2/3"
           >
             Say<br />
             <span class="italic text-brand">hello.</span>
-          </h1>
+          </h2>
 
-          <div
-            class="animate-fade-up flex flex-col space-y-6 w-full lg:w-1/3 shrink-0"
-            style="animation-delay: 0.16s"
-          >
+          <div class="flex flex-col space-y-6 w-full lg:w-1/3 shrink-0">
             <p
               class="max-w-sm text-xs sm:text-sm leading-relaxed text-muted-foreground break-words"
             >
@@ -72,9 +63,7 @@ const faqs = [
             <div
               class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
             >
-              <span
-                class="h-1.5 w-1.5 animate-pulse rounded-full bg-brand shrink-0"
-              />
+              <span class="h-1.5 w-1.5 rounded-full bg-brand shrink-0" />
               Available for new projects
             </div>
 

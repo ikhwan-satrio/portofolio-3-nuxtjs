@@ -15,7 +15,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Personal portfolio of Ikhwan Satrio — Fullstack Developer & Robotics Engineer',
+        'Personal portfolio of Ikhwan Satrio, Fullstack Developer & Robotics Engineer',
     },
   ],
 });

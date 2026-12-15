@@ -48,7 +48,7 @@
 
     <div class="mt-8 border border-border p-5">
       <div class="flex items-center gap-2">
-        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
+        <span class="h-1.5 w-1.5 rounded-full bg-brand" />
         <span
           class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground"
         >

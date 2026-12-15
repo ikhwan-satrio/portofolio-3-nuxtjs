@@ -22,7 +22,6 @@ useHead({
 </script>
 
 <template>
-  <LayoutSplashScreen />
   <LayoutHeader />
   <NuxtPage />
   <LayoutSolidarityBanner />

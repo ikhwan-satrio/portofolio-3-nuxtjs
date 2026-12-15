@@ -23,6 +23,7 @@
     "@nuxtjs/color-mode": "4.0.0",
     "@nuxtjs/sitemap": "7.4.7",
     "@tailwindcss/vite": "^4.1.17",
+    "@tresjs/nuxt": "5.10.0",
     "@vorms/core": "^1.1.0",
     "@vueuse/core": "^14.3.0",
     "class-variance-authority": "^0.7.1",
