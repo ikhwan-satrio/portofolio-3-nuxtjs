@@ -1,9 +1,77 @@
 <script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+
 type Cloud = {
   id: string;
   position: [number, number, number];
   scale: number;
 };
+
+type CloudGeneratorOptions = {
+  xRange?: [number, number];
+  yRange?: [number, number];
+  zRange?: [number, number];
+  scaleRange?: [number, number];
+  minDistance?: number;
+};
+
+function randomInt(min: number, max: number): number {
+  const low = Math.ceil(Math.min(min, max));
+  const high = Math.floor(Math.max(min, max));
+  return Math.floor(Math.random() * (high - low + 1)) + low;
+}
+
+function randomFloat(min: number, max: number): number {
+  return Math.random() * (max - min) + min;
+}
+
+function randomVector3Int(
+  xRange: [number, number] = [-7, 7],
+  yRange: [number, number] = [-3, 3],
+  zRange: [number, number] = [-5, 1]
+): [number, number, number] {
+  return [
+    randomInt(xRange[0], xRange[1]),
+    randomInt(yRange[0], yRange[1]),
+    randomInt(zRange[0], zRange[1]),
+  ];
+}
+
+function distance3D(a: [number, number, number], b: [number, number, number]): number {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+function createClouds(count = 16, options: CloudGeneratorOptions = {}): Cloud[] {
+  const {
+    xRange = [-7, 7],
+    yRange = [-3, 3],
+    zRange = [-5, 1],
+    scaleRange = [0.45, 1.05],
+    minDistance = 2.2,
+  } = options;
+
+  const result: Cloud[] = [];
+  const maxAttempts = count * 20;
+  let attempts = 0;
+
+  while (result.length < count && attempts < maxAttempts) {
+    attempts++;
+    const candidate = randomVector3Int(xRange, yRange, zRange);
+    const isTooClose = result.some(
+      (existing) => distance3D(existing.position, candidate) < minDistance
+    );
+
+    if (!isTooClose) {
+      result.push({
+        id: `cloud-${result.length + 1}`,
+        position: candidate,
+        scale: Number(randomFloat(scaleRange[0], scaleRange[1]).toFixed(2)),
+      });
+    }
+  }
+
+  return result;
+}
 
 const colorMode = useColorMode();
 
@@ -30,6 +98,20 @@ const animateClouds = computed(
   () => isActive.value && !prefersReducedMotion.value
 );
 
+const clouds = ref<Cloud[]>(
+  createClouds(16, {
+    xRange: [-7, 7],
+    yRange: [-3, 3],
+    zRange: [-5, 1],
+    scaleRange: [0.45, 1.05],
+    minDistance: 2.2,
+  })
+);
+
+function regenerateClouds(count = 16, options: CloudGeneratorOptions = {}) {
+  clouds.value = createClouds(count, options);
+}
+
 onMounted(() => {
   motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   syncReducedMotion();
@@ -51,59 +133,23 @@ onBeforeUnmount(() => {
   visibilityObserver?.disconnect();
 });
 
-const clouds: Cloud[] = [
-  {
-    id: 'west',
-    position: [-2.75, 2.2, -1.6],
-    scale: 0.8,
-  },
-  {
-    id: 'east',
-    position: [2.9, 1.7, -1.1],
-    scale: 0.9,
-  },
-  {
-    id: 'low',
-    position: [-1.4, -2.35, -0.2],
-    scale: 0.5,
-  },
-  {
-    id: 'far',
-    position: [4.1, -1.3, -2.8],
-    scale: 0.65,
-  },
-];
+defineExpose({
+  clouds,
+  regenerateClouds,
+});
 </script>
 
 <template>
-  <div
-    ref="root"
+  <div ref="root"
     class="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-65 dark:opacity-50 [mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_94%)]"
-    aria-hidden="true"
-  >
-    <TresCanvas
-      class="h-full w-full"
-      :alpha="true"
-      :clear-alpha="0"
-      :antialias="false"
-      :dpr="[1, 1.5]"
-      :render-mode="renderMode"
-    >
+    aria-hidden="true">
+    <TresCanvas class="h-full w-full" :alpha="true" :clear-alpha="0" :antialias="false" :dpr="[1, 1.5]"
+      :render-mode="renderMode">
       <TresPerspectiveCamera :position="[0, 0, 9]" :fov="42" />
       <TresAmbientLight :intensity="isDark ? 1.1 : 1.7" />
-      <TresDirectionalLight
-        :position="[4, 5, 6]"
-        :color="keyLight"
-        :intensity="isDark ? 1.5 : 2.2"
-      />
-      <SkyCloudCluster
-        v-for="cloud in clouds"
-        :key="cloud.id"
-        :position="cloud.position"
-        :scale="cloud.scale"
-        :color="cloudColor"
-        :animate="animateClouds"
-      />
+      <TresDirectionalLight :position="[4, 5, 6]" :color="keyLight" :intensity="isDark ? 1.5 : 2.2" />
+      <SkyCloudCluster v-for="cloud in clouds" :key="cloud.id" :position="cloud.position" :scale="cloud.scale"
+        :color="cloudColor" :animate="animateClouds" />
     </TresCanvas>
   </div>
 </template>
