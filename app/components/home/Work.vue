@@ -196,13 +196,18 @@ const filteredProjects = computed(() => {
               <h3
                 class="font-display text-2xl sm:text-3xl lg:text-4xl leading-[0.95] transition-colors group-hover:text-brand break-words">
                 <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener noreferrer">
-                  {{ project.title }} - {{ project.role }}
+                  {{ project.title }}
                 </a>
                 <a v-else-if="project.githubUrl" :href="project.githubUrl" target="_blank" rel="noopener noreferrer">
-                  {{ project.title }} - {{ project.role }}
+                  {{ project.title }}
                 </a>
-                <span v-else>{{ project.title }} - {{ project.role }}</span>
+                <span v-else>{{ project.title }}</span>
               </h3>
+
+              <p>
+                Role: {{ project.role }}
+              </p>
+
               <p class="mt-2 sm:mt-3 max-w-xl text-xs sm:text-sm leading-relaxed text-muted-foreground break-words">
                 {{ project.description }}
               </p>
