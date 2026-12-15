@@ -13,7 +13,7 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
             <span
               class="font-mono text-[10px] uppercase tracking-[0.24em] text-brand"
             >
-              01 / Story
+              Story
             </span>
             <h2 class="mt-3 font-display text-3xl leading-none">
               The short<br />version

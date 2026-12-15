@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import logo from '~/assets/images/profile.png';
 
-type NavLink =
-  | { to: string; label: string; index: string }
-  | { id: string; label: string; index: string };
+type NavLink = { to: string; label: string } | { id: string; label: string };
 
 const NuxtLink = resolveComponent('NuxtLink');
 const isOpen = ref(false);
@@ -12,11 +10,11 @@ const menuRef = ref<HTMLElement | null>(null);
 const { activeSection, scrollToSection } = useSectionNavigation();
 
 const links: NavLink[] = [
-  { id: 'home', label: 'Home', index: '01' },
-  { id: 'about', label: 'About', index: '02' },
-  { id: 'work', label: 'Work', index: '03' },
-  { id: 'contact', label: 'Contact', index: '04' },
-  { to: '/blogs', label: 'Journal', index: '05' },
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'contact', label: 'Contact' },
+  { to: '/blogs', label: 'Journal' },
 ];
 
 function isActive(link: NavLink) {
@@ -94,7 +92,7 @@ onBeforeUnmount(() => {
           :key="link.label"
           :to="'to' in link ? link.to : undefined"
           :type="'to' in link ? undefined : 'button'"
-          class="group relative flex items-baseline gap-1.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors"
+          class="group relative flex items-baseline py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors"
           :class="
             isActive(link)
               ? 'text-foreground'
@@ -103,9 +101,6 @@ onBeforeUnmount(() => {
           :aria-current="isActive(link) ? 'page' : undefined"
           @click="handleNav(link)"
         >
-          <span class="text-[9px] text-muted-foreground/50">
-            {{ link.index }}
-          </span>
           <span>{{ link.label }}</span>
           <span
             class="absolute -bottom-[21px] left-0 h-px w-full origin-left bg-brand transition-transform duration-300"
@@ -127,7 +122,7 @@ onBeforeUnmount(() => {
           rel="noopener noreferrer"
           class="hidden items-center gap-1.5 border-l border-border pl-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground sm:flex sm:pl-4"
         >
-          GitHub <span aria-hidden="true">↗</span>
+          GitHub
         </a>
 
         <button
@@ -166,18 +161,15 @@ onBeforeUnmount(() => {
             :key="link.label"
             :to="'to' in link ? link.to : undefined"
             :type="'to' in link ? undefined : 'button'"
-            class="flex items-baseline justify-between border-b border-border/60 py-3.5 last:border-0"
+            class="flex items-baseline border-b border-border/60 py-3.5 last:border-0"
             :aria-current="isActive(link) ? 'page' : undefined"
             @click="handleNav(link)"
           >
             <span
               class="font-display text-2xl transition-colors"
-              :class="isActive(link) ? 'text-brand italic' : 'text-foreground'"
+              :class="isActive(link) ? 'text-brand' : 'text-foreground'"
             >
               {{ link.label }}
-            </span>
-            <span class="font-mono text-[10px] text-muted-foreground">
-              {{ link.index }}
             </span>
           </component>
 
@@ -185,10 +177,9 @@ onBeforeUnmount(() => {
             href="https://github.com/ikhwan-satrio"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-1 flex items-center justify-between border-t border-border/60 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground"
+            class="mt-1 flex items-center border-t border-border/60 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground"
           >
-            <span>GitHub</span>
-            <span aria-hidden="true">↗</span>
+            GitHub
           </a>
         </nav>
       </div>

@@ -73,9 +73,7 @@ onMounted(() => {
             @click="scrollToSection('contact')"
           >
             Let's make<br />
-            <span
-              class="italic text-brand transition-opacity group-hover:opacity-70"
-            >
+            <span class="text-brand transition-opacity group-hover:opacity-70">
               something good.
             </span>
           </button>
@@ -120,7 +118,7 @@ onMounted(() => {
                   class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-brand"
                   :aria-label="social.name"
                 >
-                  {{ social.name }} <span aria-hidden="true">↗</span>
+                  {{ social.name }}
                 </a>
               </li>
             </ul>

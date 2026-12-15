@@ -111,7 +111,7 @@ const formatDate = (date: string) => {
             </span>
           </div>
 
-          <div class="col-span-12 sm:col-span-8">
+          <div class="col-span-12 sm:col-span-10">
             <h2
               class="font-display text-2xl leading-tight transition-colors group-hover:text-brand sm:text-3xl"
             >
@@ -132,14 +132,6 @@ const formatDate = (date: string) => {
             </div>
           </div>
 
-          <div class="col-span-12 flex items-start justify-end sm:col-span-2">
-            <span
-              class="inline-flex h-8 w-8 items-center justify-center border border-border font-mono text-xs transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-          </div>
         </NuxtLink>
       </template>
     </div>
