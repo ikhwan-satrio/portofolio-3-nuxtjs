@@ -36,7 +36,7 @@ const journey = [
 
 <template>
   <section id="skills" class="scroll-mt-16 border-b border-border">
-    <div class="border-b border-border bg-muted/35">
+    <div class="border-b h-screen border-border bg-muted/35">
       <div class="mx-auto w-full max-w-[1440px] px-4 py-20 sm:px-8 sm:py-28">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

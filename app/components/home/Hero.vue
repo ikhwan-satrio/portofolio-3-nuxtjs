@@ -38,12 +38,6 @@ const marquee = [
   <section id="home" class="sky-wash relative flex min-h-svh w-full scroll-mt-16 flex-col overflow-x-clip pt-16">
     <LazySkyClouds v-if="showClouds" />
 
-    <div class="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 lg:block">
-      <span class="vertical-rl font-mono text-[10px] uppercase tracking-[0.5em] text-muted-foreground">
-        Fullstack / Robotics / 2026
-      </span>
-    </div>
-
     <div
       class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-4 py-12 sm:px-8 lg:py-24">
       <div class="grid grid-cols-12 items-end gap-y-10 w-full">
@@ -86,9 +80,6 @@ const marquee = [
               <ProgressiveImage src="/images/portrait.jpg" alt="Portrait of Ikhwan Satrio" :width="220" :height="275"
                 eager img-class="grayscale hover:grayscale-0" />
             </div>
-            <p class="mt-3 font-mono text-[9px] uppercase tracking-[0.24em] text-muted-foreground truncate">
-              Ikhwan Satrio / Indonesia
-            </p>
           </div>
         </div>
       </div>
