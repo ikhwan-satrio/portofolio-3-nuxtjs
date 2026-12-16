@@ -20,14 +20,12 @@ export function useContactTemplate() {
 </head>
 <body style="background:#f6f9fc; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Ubuntu,sans-serif; line-height:1.6; color:#333; margin:0; padding:0;">
   <div style="max-width:600px; margin:40px auto; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
-    <!-- Header -->
     <div style="background:linear-gradient(135deg, #6b9cff, #ff6bcb); padding:24px 32px; text-align:center;">
       <h1 style="color:white; margin:0; font-size:24px; font-weight:700; letter-spacing:-0.5px;">
         📧 Pesan Baru dari Portofolio
       </h1>
     </div>
 
-    <!-- Content -->
     <div style="padding:32px;">
       <h2 style="font-size:20px; margin-top:0; color:#1e293b; font-weight:700;">Detail Pesan</h2>
 
@@ -50,7 +48,6 @@ ${message.trim()}
       </div>
     </div>
 
-    <!-- Footer -->
     <div style="text-align:center; padding:20px; color:#94a3b8; font-size:12px; border-top:1px solid #f1f5f9; background:#fafafa;">
       Dikirim otomatis dari portofolio Ikhwan Satrio, Fullstack Developer & Robotics Engineer
       <br />

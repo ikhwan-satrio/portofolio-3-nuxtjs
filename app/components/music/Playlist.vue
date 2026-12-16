@@ -31,8 +31,6 @@ const musicTracks = ref([
 const qrTrack = ref<(typeof musicTracks.value)[0] | null>(null);
 const qrCanvas = useTemplateRef('qrCanvas');
 
-const pad = (value: number) => String(value).padStart(2, '0');
-
 async function showQR(track: (typeof musicTracks.value)[0]) {
   qrTrack.value = track;
 
@@ -59,7 +57,7 @@ async function generateQRCode(url: string) {
 </script>
 
 <template>
-  <section class="border-y border-border bg-muted/30">
+  <section class="border-y border-border">
     <div class="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 sm:py-28">
       <div
         class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
@@ -72,7 +70,7 @@ async function generateQRCode(url: string) {
           </span>
           <h2 class="mt-3 font-display text-4xl leading-[0.9] sm:text-6xl">
             Favorite<br />
-            <span class="italic">music</span>
+            <span>music</span>
           </h2>
         </div>
         <p class="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -85,24 +83,11 @@ async function generateQRCode(url: string) {
         class="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3"
       >
         <div
-          v-for="(track, index) in musicTracks"
+          v-for="track in musicTracks"
           :key="track.id"
           class="group flex flex-col bg-background p-4"
         >
-          <div class="flex items-baseline justify-between">
-            <span class="font-mono text-[10px] text-muted-foreground">
-              {{ pad(index + 1) }}
-            </span>
-            <span
-              class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground"
-            >
-              Spotify
-            </span>
-          </div>
-
-          <div
-            class="mt-4 h-20 overflow-hidden border rounded-2xl border-border"
-          >
+          <div class="h-20 overflow-hidden border rounded-2xl border-border">
             <iframe
               :src="`https://open.spotify.com/embed/track/${track.spotifyTrackId}?utm_source=generator&theme=0`"
               width="100%"
@@ -147,7 +132,7 @@ async function generateQRCode(url: string) {
             rel="noopener noreferrer"
             class="mt-4 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-brand"
           >
-            Open in Spotify <span aria-hidden="true">↗</span>
+            Open in Spotify
           </a>
         </div>
       </div>
@@ -193,7 +178,7 @@ async function generateQRCode(url: string) {
           <UiButton
             class="w-full rounded-none font-mono text-[10px] uppercase tracking-[0.18em]"
           >
-            Open in Spotify <span aria-hidden="true">↗</span>
+            Open in Spotify
           </UiButton>
         </a>
       </div>

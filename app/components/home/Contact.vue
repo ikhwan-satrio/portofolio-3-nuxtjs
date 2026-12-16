@@ -24,46 +24,58 @@ const faqs = [
 </script>
 
 <template>
-  <section id="contact" class="scroll-mt-16 flex w-full flex-col overflow-x-clip border-b border-border">
-    <!-- Hero -->
+  <section
+    id="contact"
+    class="scroll-mt-16 flex w-full flex-col overflow-x-clip border-b border-border"
+  >
     <section class="relative overflow-hidden border-b border-border pt-16">
-      <div class="relative mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-16 sm:px-8 sm:py-28">
+      <div
+        class="relative mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-16 sm:px-8 sm:py-28"
+      >
         <div class="flex items-center gap-4">
-          <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate">
+          <span
+            class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate"
+          >
             Contact
           </span>
         </div>
 
-        <div class="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div
+          class="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-10"
+        >
           <h2
-            class="font-display text-[clamp(2.75rem,10vw,10rem)] leading-[0.8] tracking-[-0.04em] break-words w-full lg:w-2/3">
+            class="font-display text-[clamp(2.75rem,10vw,10rem)] leading-[0.8] tracking-[-0.04em] break-words w-full lg:w-2/3"
+          >
             Say<br />
-            <span class="italic text-brand">hello.</span>
+            <span class="text-brand">hello.</span>
           </h2>
 
           <div class="flex flex-col space-y-6 w-full lg:w-1/3 shrink-0">
-            <p class="max-w-sm text-xs sm:text-sm leading-relaxed text-muted-foreground break-words">
+            <p
+              class="max-w-sm text-xs sm:text-sm leading-relaxed text-muted-foreground break-words"
+            >
               Have a project in mind, a question, or just a good link to share?
               I'd love to hear from you. I usually reply within a day.
             </p>
 
             <div
-              class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+            >
               <span class="h-1.5 w-1.5 rounded-full bg-brand shrink-0" />
               Available for new projects
             </div>
 
-            <a href="mailto:ikwansatria3974@gmail.com"
-              class="group inline-flex max-w-full items-baseline gap-2 self-start border-b border-foreground pb-1 font-mono text-[11px] tracking-[0.08em] transition-colors hover:border-brand hover:text-brand break-all">
+            <a
+              href="mailto:ikwansatria3974@gmail.com"
+              class="group inline-flex max-w-full items-baseline gap-2 self-start border-b border-foreground pb-1 font-mono text-[11px] tracking-[0.08em] transition-colors hover:border-brand hover:text-brand break-all"
+            >
               ikwansatria3974@gmail.com
-              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Form & links -->
     <section class="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-8 sm:py-28">
       <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
         <ContactForm />
@@ -71,13 +83,14 @@ const faqs = [
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="border-y border-border bg-muted/35">
+    <section class="border-y border-border">
       <div class="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-8 sm:py-28">
         <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
           <div class="w-full lg:w-1/4 shrink-0">
             <div class="lg:sticky lg:top-24">
-              <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+              <span
+                class="font-mono text-[10px] uppercase tracking-[0.24em] text-brand"
+              >
                 FAQ
               </span>
               <h2 class="mt-3 font-display text-3xl leading-none">
@@ -86,16 +99,22 @@ const faqs = [
             </div>
           </div>
 
-          <div class="w-full lg:flex-1 divide-y divide-border border-y border-border min-w-0">
-            <div v-for="(faq, index) in faqs" :key="faq.question"
-              class="flex flex-col sm:flex-row gap-3 sm:gap-10 py-6">
-              <h3 class="flex items-baseline gap-3 text-sm font-medium w-full sm:w-1/2 shrink-0">
-                <span class="font-mono text-[10px] text-muted-foreground shrink-0">
-                  {{ String(index + 1).padStart(2, '0') }}
-                </span>
-                <span class="break-words">{{ faq.question }}</span>
+          <div
+            class="w-full lg:flex-1 divide-y divide-border border-y border-border min-w-0"
+          >
+            <div
+              v-for="faq in faqs"
+              :key="faq.question"
+              class="flex flex-col sm:flex-row gap-3 sm:gap-10 py-6"
+            >
+              <h3
+                class="w-full shrink-0 break-words text-sm font-medium sm:w-1/2"
+              >
+                {{ faq.question }}
               </h3>
-              <p class="text-xs sm:text-sm leading-relaxed text-muted-foreground w-full sm:w-1/2 break-words">
+              <p
+                class="text-xs sm:text-sm leading-relaxed text-muted-foreground w-full sm:w-1/2 break-words"
+              >
                 {{ faq.answer }}
               </p>
             </div>
@@ -104,20 +123,28 @@ const faqs = [
       </div>
     </section>
 
-    <!-- Final CTA -->
     <section class="border-t border-border">
-      <a href="mailto:ikwansatria3974@gmail.com"
-        class="group mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-8 sm:py-28">
-        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+      <a
+        href="mailto:ikwansatria3974@gmail.com"
+        class="group mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-8 sm:py-28"
+      >
+        <span
+          class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground"
+        >
           No brief required
         </span>
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 min-w-0">
-          <h2 class="font-display text-[clamp(2.25rem,7vw,7rem)] leading-[0.85] tracking-[-0.03em] break-words">
+        <div
+          class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 min-w-0"
+        >
+          <h2
+            class="font-display text-[clamp(2.25rem,7vw,7rem)] leading-[0.85] tracking-[-0.03em] break-words"
+          >
             Just send<br />
-            <span class="italic text-brand">a note.</span>
+            <span class="text-brand">a note.</span>
           </h2>
           <span
-            class="inline-flex items-center justify-center gap-3 border border-border px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background shrink-0">
+            class="inline-flex items-center justify-center gap-3 border border-border px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background shrink-0"
+          >
             Email me
           </span>
         </div>

@@ -1,28 +1,47 @@
 <template>
   <div class="w-full min-w-0 lg:flex-[7]">
-    <div class="flex items-baseline justify-between border-b border-border pb-4">
+    <div
+      class="flex items-baseline justify-between border-b border-border pb-4"
+    >
       <h2 class="font-display text-3xl leading-none">Send a message</h2>
     </div>
 
     <form class="mt-8 space-y-7" @submit.prevent="handleSubmit">
       <div class="grid grid-cols-1 gap-7 sm:grid-cols-2">
         <div class="space-y-2">
-          <Label for="name" class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+          <Label
+            for="name"
+            class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground"
+          >
             Name *
           </Label>
-          <UiInput id="name" v-model="name" v-bind="nameAtt" placeholder="Your name"
-            class="h-11 rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm" />
+          <UiInput
+            id="name"
+            v-model="name"
+            v-bind="nameAtt"
+            placeholder="Your name"
+            class="h-11 rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm"
+          />
           <p v-if="errors.name" class="text-destructive text-xs">
             {{ errors.name }}
           </p>
         </div>
 
         <div class="space-y-2">
-          <Label for="email" class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+          <Label
+            for="email"
+            class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground"
+          >
             Email *
           </Label>
-          <UiInput id="email" v-model="email" v-bind="emailAtt" type="email" placeholder="your@email.com"
-            class="h-11 rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm" />
+          <UiInput
+            id="email"
+            v-model="email"
+            v-bind="emailAtt"
+            type="email"
+            placeholder="your@email.com"
+            class="h-11 rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm"
+          />
           <p v-if="errors.email" class="text-destructive text-xs">
             {{ errors.email }}
           </p>
@@ -30,50 +49,78 @@
       </div>
 
       <div class="space-y-2">
-        <Label for="subject" class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+        <Label
+          for="subject"
+          class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground"
+        >
           Subject *
         </Label>
-        <UiInput id="subject" v-model="subject" v-bind="subjectAtt"
+        <UiInput
+          id="subject"
+          v-model="subject"
+          v-bind="subjectAtt"
           placeholder="Project discussion, collaboration, etc."
-          class="h-11 rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm" />
+          class="h-11 rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm"
+        />
         <p v-if="errors.subject" class="text-destructive text-xs">
           {{ errors.subject }}
         </p>
       </div>
 
       <div class="space-y-2">
-        <Label for="message" class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+        <Label
+          for="message"
+          class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground"
+        >
           Message *
         </Label>
-        <UiTextarea id="message" v-model="message" v-bind="messageAtt" rows="5"
+        <UiTextarea
+          id="message"
+          v-model="message"
+          v-bind="messageAtt"
+          rows="5"
           placeholder="Tell me about your project, ideas, or just say hello..."
-          class="min-h-32 resize-none rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm" />
+          class="min-h-32 resize-none rounded-none border-0 border-b border-border bg-transparent px-0 text-base focus-visible:border-brand dark:bg-transparent focus-visible:ring-0 md:text-sm"
+        />
         <p v-if="errors.message" class="text-destructive text-xs">
           {{ errors.message }}
         </p>
       </div>
 
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <UiButton type="submit" :disabled="isSubmitting"
+        <UiButton
+          type="submit"
+          :disabled="isSubmitting"
           class="h-12 rounded-none px-8 font-mono text-[11px] uppercase tracking-[0.2em]"
-          :variant="isSubmitting ? 'outline' : 'default'">
-          <span v-if="isSubmitting" class="flex items-center justify-center gap-2">
+          :variant="isSubmitting ? 'outline' : 'default'"
+        >
+          <span
+            v-if="isSubmitting"
+            class="flex items-center justify-center gap-2"
+          >
             <Icon name="lucide:loader-2" size="16" class="animate-spin" />
             Sending
           </span>
-          <span v-else-if="formResponse.success" class="flex items-center justify-center gap-2">
+          <span
+            v-else-if="formResponse.success"
+            class="flex items-center justify-center gap-2"
+          >
             <Icon name="lucide:check" size="16" />
             Message sent
           </span>
-          <span v-else class="flex items-center gap-2">
-            Send message <span aria-hidden="true">→</span>
-          </span>
+          <span v-else>Send message</span>
         </UiButton>
 
-        <p v-if="formResponse.success" class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <p
+          v-if="formResponse.success"
+          class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
+        >
           Thanks, I'll get back to you soon.
         </p>
-        <p v-else-if="formResponse.error" class="font-mono text-[10px] uppercase tracking-[0.16em] text-destructive">
+        <p
+          v-else-if="formResponse.error"
+          class="font-mono text-[10px] uppercase tracking-[0.16em] text-destructive"
+        >
           {{ formResponse.error }}
         </p>
       </div>

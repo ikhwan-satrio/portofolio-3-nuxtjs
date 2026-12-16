@@ -1,30 +1,35 @@
 <template>
   <aside class="w-full min-w-0 lg:flex-[5]">
-    <div class="flex items-baseline justify-between border-b border-border pb-4">
+    <div
+      class="flex items-baseline justify-between border-b border-border pb-4"
+    >
       <h2 class="font-display text-3xl leading-none">Elsewhere</h2>
     </div>
 
     <ul class="divide-y divide-border border-b border-border">
       <li v-for="method in contactMethods" :key="method.title">
-        <a :href="method.href" :target="method.href.startsWith('mailto:') ? '_self' : '_blank'"
+        <a
+          :href="method.href"
+          :target="method.href.startsWith('mailto:') ? '_self' : '_blank'"
           :rel="method.href.startsWith('mailto:') ? '' : 'noopener noreferrer'"
-          class="group flex items-baseline justify-between gap-4 py-5">
+          class="group flex items-baseline justify-between gap-4 py-5"
+        >
           <span class="flex items-baseline gap-3">
-            <Icon :name="method.icon" size="14"
-              class="shrink-0 text-muted-foreground transition-colors group-hover:text-brand" />
+            <Icon
+              :name="method.icon"
+              size="14"
+              class="shrink-0 text-muted-foreground transition-colors group-hover:text-brand"
+            />
             <span class="flex min-w-0 flex-col">
-              <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span
+                class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground"
+              >
                 {{ method.title }}
               </span>
               <span class="mt-1 break-all text-sm text-foreground">
                 {{ method.value }}
               </span>
             </span>
-          </span>
-          <span
-            class="shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
-            aria-hidden="true">
-            ↗
           </span>
         </a>
       </li>
@@ -33,7 +38,9 @@
     <div class="mt-8 border border-border p-5">
       <div class="flex items-center gap-2">
         <span class="h-1.5 w-1.5 rounded-full bg-brand" />
-        <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+        <span
+          class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground"
+        >
           Currently available
         </span>
       </div>

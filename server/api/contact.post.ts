@@ -2,7 +2,6 @@ import { useContactTemplate } from '~/composables/contactTemplate';
 
 export default defineEventHandler(async event => {
   try {
-    // readBody() sudah return object, langsung destructure saja
     const { name, email, subject, message } = (await readBody(event)) as {
       name: string;
       email: string;
@@ -13,7 +12,6 @@ export default defineEventHandler(async event => {
     const resend = useResend();
     const emailHtml = useContactTemplate();
 
-    // Kirim email ke penerima (Anda)
     await resend.emails.send({
       from: `${name} <onboarding@resend.dev>`,
       to: 'ikwansatria3974@gmail.com',

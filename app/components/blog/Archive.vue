@@ -42,7 +42,6 @@ const formatDate = (date: string) => {
 
 <template>
   <div class="w-full">
-    <!-- Filter -->
     <div
       class="sticky top-16 z-30 -mx-4 border-y border-border bg-background px-4 sm:-mx-8 sm:px-8"
     >
@@ -86,7 +85,6 @@ const formatDate = (date: string) => {
       </div>
     </div>
 
-    <!-- Archive list -->
     <div class="border-b border-border">
       <div
         v-if="filteredBlogs.length === 0"
@@ -131,7 +129,6 @@ const formatDate = (date: string) => {
               </span>
             </div>
           </div>
-
         </NuxtLink>
       </template>
     </div>

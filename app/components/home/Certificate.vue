@@ -27,7 +27,7 @@ const certificates = [
             </span>
             <h2 class="mt-3 font-display text-3xl leading-none">
               Certificates<br />
-              <span class="italic">& proof</span>
+              <span>& proof</span>
             </h2>
             <p
               class="mt-4 max-w-xs text-xs leading-relaxed text-muted-foreground sm:text-sm"
@@ -91,7 +91,7 @@ const certificates = [
                     rel="noopener noreferrer"
                     class="inline-flex w-fit items-center gap-2 border border-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
                   >
-                    View certificate ↗
+                    View certificate
                   </a>
                   <a
                     :href="certificate.url"

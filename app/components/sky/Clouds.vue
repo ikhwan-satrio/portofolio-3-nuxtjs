@@ -37,11 +37,17 @@ function randomVector3Int(
   ];
 }
 
-function distance3D(a: [number, number, number], b: [number, number, number]): number {
+function distance3D(
+  a: [number, number, number],
+  b: [number, number, number]
+): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
-function createClouds(count = 16, options: CloudGeneratorOptions = {}): Cloud[] {
+function createClouds(
+  count = 16,
+  options: CloudGeneratorOptions = {}
+): Cloud[] {
   const {
     xRange = [-7, 7],
     yRange = [-3, 3],
@@ -58,7 +64,7 @@ function createClouds(count = 16, options: CloudGeneratorOptions = {}): Cloud[] 
     attempts++;
     const candidate = randomVector3Int(xRange, yRange, zRange);
     const isTooClose = result.some(
-      (existing) => distance3D(existing.position, candidate) < minDistance
+      existing => distance3D(existing.position, candidate) < minDistance
     );
 
     if (!isTooClose) {
@@ -81,13 +87,19 @@ const keyLight = computed(() => (isDark.value ? '#cdb7ef' : '#ffffff'));
 
 const root = ref<HTMLElement | null>(null);
 const isActive = ref(true);
+const isNarrow = ref(false);
 const prefersReducedMotion = ref(false);
 
 let motionQuery: MediaQueryList | null = null;
+let layoutQuery: MediaQueryList | null = null;
 let visibilityObserver: IntersectionObserver | null = null;
 
 const syncReducedMotion = (event?: MediaQueryListEvent) => {
   prefersReducedMotion.value = event ? event.matches : !!motionQuery?.matches;
+};
+
+const syncLayout = (event?: MediaQueryListEvent) => {
+  isNarrow.value = event ? event.matches : !!layoutQuery?.matches;
 };
 
 const renderMode = computed<'always' | 'on-demand'>(() =>
@@ -108,6 +120,17 @@ const clouds = ref<Cloud[]>(
   })
 );
 
+const mobileClouds: Cloud[] = [
+  { id: 'mobile-west', position: [-1.25, 2.95, -1.8], scale: 0.55 },
+  { id: 'mobile-east', position: [1.35, 2.45, -1.1], scale: 0.64 },
+  { id: 'mobile-low', position: [-0.45, -2.2, -0.3], scale: 0.42 },
+  { id: 'mobile-far', position: [1.55, -1.2, -2.6], scale: 0.5 },
+];
+
+const sceneClouds = computed(() =>
+  isNarrow.value ? mobileClouds : clouds.value
+);
+
 function regenerateClouds(count = 16, options: CloudGeneratorOptions = {}) {
   clouds.value = createClouds(count, options);
 }
@@ -116,6 +139,10 @@ onMounted(() => {
   motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   syncReducedMotion();
   motionQuery.addEventListener('change', syncReducedMotion);
+
+  layoutQuery = window.matchMedia('(max-width: 767px)');
+  syncLayout();
+  layoutQuery.addEventListener('change', syncLayout);
 
   if (!root.value) return;
 
@@ -130,6 +157,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   motionQuery?.removeEventListener('change', syncReducedMotion);
+  layoutQuery?.removeEventListener('change', syncLayout);
   visibilityObserver?.disconnect();
 });
 
@@ -140,16 +168,37 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="root"
+  <div
+    ref="root"
     class="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-65 dark:opacity-50 [mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_94%)]"
-    aria-hidden="true">
-    <TresCanvas class="h-full w-full" :alpha="true" :clear-alpha="0" :antialias="false" :dpr="[1, 1.5]"
-      :render-mode="renderMode">
-      <TresPerspectiveCamera :position="[0, 0, 9]" :fov="42" />
+    aria-hidden="true"
+  >
+    <TresCanvas
+      class="h-full w-full"
+      :alpha="true"
+      :clear-alpha="0"
+      :antialias="false"
+      :dpr="[1, 1.5]"
+      :render-mode="renderMode"
+    >
+      <TresPerspectiveCamera
+        :position="[0, 0, isNarrow ? 11.5 : 9]"
+        :fov="isNarrow ? 44 : 42"
+      />
       <TresAmbientLight :intensity="isDark ? 1.1 : 1.7" />
-      <TresDirectionalLight :position="[4, 5, 6]" :color="keyLight" :intensity="isDark ? 1.5 : 2.2" />
-      <SkyCloudCluster v-for="cloud in clouds" :key="cloud.id" :position="cloud.position" :scale="cloud.scale"
-        :color="cloudColor" :animate="animateClouds" />
+      <TresDirectionalLight
+        :position="[4, 5, 6]"
+        :color="keyLight"
+        :intensity="isDark ? 1.5 : 2.2"
+      />
+      <SkyCloudCluster
+        v-for="cloud in sceneClouds"
+        :key="cloud.id"
+        :position="cloud.position"
+        :scale="cloud.scale"
+        :color="cloudColor"
+        :animate="animateClouds"
+      />
     </TresCanvas>
   </div>
 </template>

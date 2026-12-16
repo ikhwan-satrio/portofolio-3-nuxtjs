@@ -4,11 +4,15 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
 
 <template>
   <section id="about" class="scroll-mt-16 h-screen border-b border-border">
-    <div class="mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-20 sm:px-8 sm:py-28">
+    <div
+      class="mx-auto flex w-full max-w-[1440px] flex-col justify-center px-4 py-20 sm:px-8 sm:py-28"
+    >
       <div class="flex flex-col gap-12 lg:flex-row lg:gap-16">
         <div class="w-full shrink-0 lg:w-1/4">
           <div class="lg:sticky lg:top-24">
-            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+            <span
+              class="font-mono text-[10px] uppercase tracking-[0.24em] text-brand"
+            >
               Story
             </span>
             <h2 class="mt-3 font-display text-3xl leading-none">
@@ -18,9 +22,12 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
         </div>
 
         <div class="w-full min-w-0 lg:flex-1">
-          <div class="max-w-2xl space-y-6 text-sm leading-relaxed text-muted-foreground break-words sm:text-base">
+          <div
+            class="max-w-2xl space-y-6 text-sm leading-relaxed text-muted-foreground break-words sm:text-base"
+          >
             <p
-              class="first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.72] first-letter:text-brand sm:first-letter:text-7xl">
+              class="first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.72] first-letter:text-brand sm:first-letter:text-7xl"
+            >
               My journey started with an old, barely functioning laptop. I first
               touched programming through Scratch, dragging colorful blocks on
               screen. Curiosity led me to open VSCode and write my first lines
@@ -40,7 +47,9 @@ const traits = ['Creative thinker', 'Problem solver', 'Team player'];
             </p>
           </div>
 
-          <p class="mt-8 max-w-xl font-display text-lg italic leading-snug text-muted-foreground sm:text-2xl">
+          <p
+            class="mt-8 max-w-xl font-display text-lg leading-snug text-muted-foreground sm:text-2xl"
+          >
             {{ traits.join(', ') }}.
           </p>
         </div>

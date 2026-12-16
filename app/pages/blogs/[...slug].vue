@@ -48,7 +48,7 @@ useHead({
         <div
           class="flex items-center justify-between border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
         >
-          <span>Journal / {{ blog?.lang }}</span>
+          <span>Journal · {{ blog?.lang }}</span>
           <time>{{ blog?.date }}</time>
         </div>
 
@@ -98,7 +98,7 @@ useHead({
           class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-brand"
           @click="scrollToSection('contact')"
         >
-          Say hello ↗
+          Say hello
         </button>
       </div>
     </div>
